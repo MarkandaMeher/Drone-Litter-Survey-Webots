@@ -1,0 +1,79 @@
+#VRML_SIM R2025a utf8
+# license: Apache License 2.0
+# description: Enlarged discarded aluminum beverage can litter object with camera recognition support.
+
+PROTO LitterCan [
+  field SFVec3f    translation       0 0 0.060
+  field SFRotation rotation          0 0 1 0
+  field SFString   name              "aluminum_can"
+  field SFColor    canColor          0.88 0.10 0.14
+  field MFColor    recognitionColors [ 0.88 0.10 0.14 ]
+]
+{
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    model "aluminum_can"
+    recognitionColors IS recognitionColors
+    children [
+      Pose {
+        rotation 0 1 0 1.5708
+        children [
+          # Colored aluminum body
+          Shape {
+            appearance PBRAppearance {
+              baseColor IS canColor
+              roughness 0.22
+              metalness 0.82
+            }
+            geometry Cylinder {
+              height 0.24
+              radius 0.060
+              subdivision 18
+            }
+          }
+          # Silver top rim
+          Pose {
+            translation 0 0 0.125
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.84 0.86 0.88
+                  roughness 0.20
+                  metalness 0.92
+                }
+                geometry Cylinder {
+                  height 0.014
+                  radius 0.056
+                  subdivision 18
+                }
+              }
+            ]
+          }
+          # Silver bottom rim
+          Pose {
+            translation 0 0 -0.125
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.84 0.86 0.88
+                  roughness 0.20
+                  metalness 0.92
+                }
+                geometry Cylinder {
+                  height 0.014
+                  radius 0.056
+                  subdivision 18
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+    boundingObject Box {
+      size 0.265 0.120 0.120
+    }
+  }
+}

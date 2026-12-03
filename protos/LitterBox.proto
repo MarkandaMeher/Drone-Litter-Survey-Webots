@@ -1,0 +1,53 @@
+#VRML_SIM R2025a utf8
+# license: Apache License 2.0
+# description: Enlarged flattened cardboard box / carton litter object with camera recognition support.
+
+PROTO LitterBox [
+  field SFVec3f    translation       0 0 0.072
+  field SFRotation rotation          0 0 1 0
+  field SFString   name              "cardboard_box"
+  field SFColor    boxColor          0.56 0.34 0.13
+  field SFColor    tapeColor         0.86 0.74 0.46
+  field MFColor    recognitionColors [ 0.56 0.34 0.13 ]
+]
+{
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    model "cardboard_box"
+    recognitionColors IS recognitionColors
+    children [
+      # Cardboard main body
+      Shape {
+        appearance PBRAppearance {
+          baseColor IS boxColor
+          roughness 0.85
+          metalness 0.0
+        }
+        geometry Box {
+          size 0.54 0.38 0.14
+        }
+      }
+      # Packing tape strip across top
+      Pose {
+        translation 0 0 0.072
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor IS tapeColor
+              roughness 0.35
+              metalness 0.0
+            }
+            geometry Box {
+              size 0.54 0.08 0.006
+            }
+          }
+        ]
+      }
+    ]
+    boundingObject Box {
+      size 0.54 0.38 0.146
+    }
+  }
+}

@@ -1,0 +1,95 @@
+#VRML_SIM R2025a utf8
+# license: Apache License 2.0
+# description: Enlarged discarded plastic water bottle litter object with Webots camera recognition support.
+
+PROTO LitterBottle [
+  field SFVec3f    translation       0 0 0.066
+  field SFRotation rotation          0 0 1 0
+  field SFString   name              "plastic_bottle"
+  field SFColor    bottleColor       0.10 0.60 0.96
+  field SFColor    capColor          0.04 0.28 0.86
+  field MFColor    recognitionColors [ 0.10 0.60 0.96 ]
+]
+{
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    model "plastic_bottle"
+    recognitionColors IS recognitionColors
+    children [
+      Pose {
+        rotation 0 1 0 1.5708
+        children [
+          # Main cylindrical bottle body
+          Shape {
+            appearance PBRAppearance {
+              baseColor IS bottleColor
+              roughness 0.18
+              metalness 0.05
+              transparency 0.20
+            }
+            geometry Cylinder {
+              height 0.36
+              radius 0.064
+              subdivision 18
+            }
+          }
+          # Printed label band around middle
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.96 0.98 1.0
+              roughness 0.45
+              metalness 0.0
+            }
+            geometry Cylinder {
+              height 0.12
+              radius 0.066
+              subdivision 18
+            }
+          }
+          # Bottle neck
+          Pose {
+            translation 0 0 0.215
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor IS bottleColor
+                  roughness 0.20
+                  metalness 0.05
+                  transparency 0.20
+                }
+                geometry Cone {
+                  bottomRadius 0.064
+                  height 0.08
+                  subdivision 18
+                }
+              }
+            ]
+          }
+          # Bottle cap
+          Pose {
+            translation 0 0 0.27
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor IS capColor
+                  roughness 0.35
+                  metalness 0.0
+                }
+                geometry Cylinder {
+                  height 0.040
+                  radius 0.028
+                  subdivision 14
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+    boundingObject Box {
+      size 0.48 0.132 0.132
+    }
+  }
+}

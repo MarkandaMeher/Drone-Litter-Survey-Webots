@@ -1,0 +1,805 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/SandyGround.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Grass.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/trees/protos/SimpleTree.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/street_furniture/protos/Bench.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/street_furniture/protos/PublicBin.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/dji/mavic/protos/Mavic2Pro.proto"
+EXTERNPROTO "c:/Projects/Drone/protos/LitterBottle.proto"
+EXTERNPROTO "c:/Projects/Drone/protos/LitterCan.proto"
+EXTERNPROTO "c:/Projects/Drone/protos/LitterBag.proto"
+EXTERNPROTO "c:/Projects/Drone/protos/LitterBox.proto"
+EXTERNPROTO "c:/Projects/Drone/protos/LitterCup.proto"
+
+WorldInfo {
+  info [
+    "Autonomous Drone Litter Survey Simulation"
+    "Public Beach & Coastal Park Environment with Object Detection & Waste Mapping"
+  ]
+  title "Drone Litter Survey - Beach & Public Park"
+  basicTimeStep 8
+  defaultDamping Damping {
+    linear 0.5
+    angular 0.5
+  }
+}
+Viewpoint {
+  orientation 0.014584082809394494 0.9984541224548009 -0.053634595939769956 0.5315827994758363
+  position -84.04768184391118 -6.6077398754885515 38.249923041551924
+  follow "Mavic 2 PRO"
+  followSmoothness 0.05
+}
+TexturedBackground {
+  texture "noon_park_empty"
+}
+TexturedBackgroundLight {
+  texture "noon_park_empty"
+}
+Solid {
+  translation 0 -20.5 -0.04
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.06 0.44 0.68
+        transparency 0.22
+        roughness 0.14
+        metalness 0.1
+      }
+      geometry Box {
+        size 64 11 0.08
+      }
+    }
+  ]
+  name "ocean_water"
+}
+Solid {
+  translation 0 -15.05 0.005
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.88 0.94 0.97
+        transparency 0.35
+        roughness 0.75
+        metalness 0
+      }
+      geometry Box {
+        size 64 0.35 0.01
+      }
+    }
+  ]
+  name "shoreline_foam"
+}
+Floor {
+  translation 0 -7.5 0
+  name "beach_sand"
+  size 64 15
+  tileSize 4 4
+  appearance SandyGround {
+  }
+}
+Solid {
+  translation 0 0 0.015
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.52 0.39 0.27
+        roughness 0.82
+        metalness 0
+      }
+      geometry Box {
+        size 60 1.6 0.03
+      }
+    }
+    Pose {
+      translation 0 -0.82 0.025
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.36 0.25 0.16
+            roughness 0.85
+          }
+          geometry Box {
+            size 60 0.08 0.05
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.82 0.025
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.36 0.25 0.16
+            roughness 0.85
+          }
+          geometry Box {
+            size 60 0.08 0.05
+          }
+        }
+      ]
+    }
+  ]
+  name "coastal_boardwalk"
+  boundingObject Box {
+    size 60 1.6 0.03
+  }
+}
+Floor {
+  translation 0 9 0
+  name "park_grass"
+  size 64 18
+  tileSize 4 4
+  appearance Grass {
+  }
+}
+Solid {
+  translation -18 -12 0.01
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.18 0.2 0.22
+        roughness 0.75
+        metalness 0.1
+      }
+      geometry Box {
+        size 1.8 1.8 0.02
+      }
+    }
+    Pose {
+      translation 0 0 0.012
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.78 0.12
+            roughness 0.5
+          }
+          geometry Cylinder {
+            height 0.004
+            radius 0.65
+            subdivision 24
+          }
+        }
+      ]
+    }
+  ]
+  name "drone_helipad"
+  boundingObject Box {
+    size 1.8 1.8 0.02
+  }
+}
+Solid {
+  translation -8 -9.5 0.008
+  rotation 0 0 1 0.25
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.32 0.32
+        roughness 0.9
+      }
+      geometry Box {
+        size 1.9 1.05 0.016
+      }
+    }
+  ]
+  name "beach_towel_1"
+}
+Solid {
+  translation 9 -9 0.008
+  rotation 0 0 1 -0.18
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.18 0.58 0.85
+        roughness 0.9
+      }
+      geometry Box {
+        size 1.85 1 0.016
+      }
+    }
+  ]
+  name "beach_towel_2"
+}
+SimpleTree {
+  translation -20.5 -4 0
+  name "palm_tree_1"
+  type "palm tree"
+  height 4.6
+  radius 1.6
+}
+SimpleTree {
+  translation -4.5 -3.5 0
+  name "palm_tree_2"
+  type "palm tree"
+  height 4.4
+  radius 1.5
+}
+SimpleTree {
+  translation 12.5 -3.8 0
+  name "palm_tree_3"
+  type "palm tree"
+  height 4.7
+  radius 1.6
+}
+SimpleTree {
+  translation 21 -5 0
+  name "palm_tree_4"
+  type "palm tree"
+  height 4.5
+  radius 1.5
+}
+SimpleTree {
+  translation -19 8 0
+  name "park_tree_1"
+  type "oak tree"
+  height 4.8
+  radius 1.8
+}
+SimpleTree {
+  translation -7.5 11.5 0
+  name "park_tree_2"
+  type "birch tree"
+  height 4.6
+  radius 1.5
+}
+SimpleTree {
+  translation 4.5 12 0
+  name "park_tree_3"
+  type "oak tree"
+  height 4.9
+  radius 1.8
+}
+SimpleTree {
+  translation 19.5 7.5 0
+  name "park_tree_4"
+  type "white pine"
+  height 5
+  radius 1.6
+}
+Bench {
+  translation -10.5 1.6 0
+  name "park_bench_1"
+}
+Bench {
+  translation 1.5 1.6 0
+  name "park_bench_2"
+}
+Bench {
+  translation 11.5 1.6 0
+  name "park_bench_3"
+}
+PublicBin {
+  translation -8.8 1.5 0
+  name "public_bin_1"
+}
+PublicBin {
+  translation 3.2 1.5 0
+  name "public_bin_2"
+}
+PublicBin {
+  translation 10 1.5 0
+  name "public_bin_3"
+}
+Solid {
+  translation -7 -9.9 0
+  children [
+    Pose {
+      translation 0 0 1.05
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.78 0.78 0.8
+            roughness 0.4
+            metalness 0.6
+          }
+          geometry Cylinder {
+            height 2.1
+            radius 0.03
+            subdivision 12
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 2.05
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.9 0.24 0.24
+            roughness 0.6
+          }
+          geometry Cone {
+            bottomRadius 1.15
+            height 0.45
+            subdivision 8
+          }
+        }
+      ]
+    }
+  ]
+  name "beach_umbrella_1"
+}
+Solid {
+  translation 10 -9.3 0
+  children [
+    Pose {
+      translation 0 0 1.05
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.78 0.78 0.8
+            roughness 0.4
+            metalness 0.6
+          }
+          geometry Cylinder {
+            height 2.1
+            radius 0.03
+            subdivision 12
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 2.05
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.14 0.54 0.86
+            roughness 0.6
+          }
+          geometry Cone {
+            bottomRadius 1.15
+            height 0.45
+            subdivision 8
+          }
+        }
+      ]
+    }
+  ]
+  name "beach_umbrella_2"
+}
+Solid {
+  translation -15 1 0
+  children [
+    Pose {
+      translation 0 0 1.75
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.16 0.18 0.2
+            roughness 0.4
+            metalness 0.7
+          }
+          geometry Cylinder {
+            height 3.5
+            radius 0.05
+            subdivision 12
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 3.55
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0.95 0.75
+            roughness 0.2
+            emissiveColor 0.9 0.85 0.5
+          }
+          geometry Sphere {
+            radius 0.16
+            subdivision 2
+          }
+        }
+      ]
+    }
+  ]
+  name "park_lamp_1"
+}
+Solid {
+  translation -3 1 0
+  children [
+    Pose {
+      translation 0 0 1.75
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.16 0.18 0.2
+            roughness 0.4
+            metalness 0.7
+          }
+          geometry Cylinder {
+            height 3.5
+            radius 0.05
+            subdivision 12
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 3.55
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0.95 0.75
+            roughness 0.2
+            emissiveColor 0.9 0.85 0.5
+          }
+          geometry Sphere {
+            radius 0.16
+            subdivision 2
+          }
+        }
+      ]
+    }
+  ]
+  name "park_lamp_2"
+}
+Solid {
+  translation 9 1 0
+  children [
+    Pose {
+      translation 0 0 1.75
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.16 0.18 0.2
+            roughness 0.4
+            metalness 0.7
+          }
+          geometry Cylinder {
+            height 3.5
+            radius 0.05
+            subdivision 12
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 3.55
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0.95 0.75
+            roughness 0.2
+            emissiveColor 0.9 0.85 0.5
+          }
+          geometry Sphere {
+            radius 0.16
+            subdivision 2
+          }
+        }
+      ]
+    }
+  ]
+  name "park_lamp_3"
+}
+Solid {
+  translation -21 -14.8 0.12
+  children [
+    Transform {
+      scale 1.4 1 0.7
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.44 0.43 0.4
+            roughness 0.9
+          }
+          geometry Sphere {
+            radius 0.45
+            subdivision 2
+          }
+        }
+      ]
+    }
+  ]
+  name "coastal_rock_1"
+}
+Solid {
+  translation 20.5 -14.7 0.14
+  children [
+    Transform {
+      scale 1.6 1.1 0.75
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.42 0.41 0.39
+            roughness 0.9
+          }
+          geometry Sphere {
+            radius 0.5
+            subdivision 2
+          }
+        }
+      ]
+    }
+  ]
+  name "coastal_rock_2"
+}
+LitterBottle {
+  translation -14.2 -10.5 0.066
+  rotation 0 0 1 0.42
+  name "plastic_bottle_1"
+}
+LitterCan {
+  translation -11.5 -6.8 0.06
+  rotation 0 0 1 -0.85
+  name "aluminum_can_1"
+}
+LitterBag {
+  translation -6.8 -12.4 0.062
+  rotation 0 0 1 0.8
+  name "plastic_bag_1"
+}
+LitterCup {
+  translation -2.5 -5.2 0.078
+  rotation 0 0 1 1.1
+  name "coffee_cup_1"
+}
+LitterBox {
+  translation 3.4 -9.8 0.072
+  rotation 0 0 1 -0.6
+  name "cardboard_box_1"
+}
+LitterBottle {
+  translation 7.8 -13 0.066
+  rotation 0 0 1 2.15
+  name "plastic_bottle_2"
+}
+LitterCan {
+  translation 11.6 -7.2 0.06
+  rotation 0 0 1 0.35
+  name "aluminum_can_2"
+}
+LitterBag {
+  translation 15 -11.5 0.062
+  rotation 0 0 1 2.1
+  name "plastic_bag_2"
+}
+LitterCup {
+  translation -8.4 -2.2 0.078
+  rotation 0 0 1 -1.45
+  name "coffee_cup_2"
+}
+LitterCan {
+  translation 5.5 -2.6 0.06
+  rotation 0 0 1 1.75
+  name "aluminum_can_3"
+}
+LitterBox {
+  translation -15.5 3.2 0.072
+  rotation 0 0 1 0.45
+  name "cardboard_box_2"
+}
+LitterCup {
+  translation -10.2 3 0.078
+  rotation 0 0 1 0.72
+  name "coffee_cup_3"
+}
+LitterBottle {
+  translation -5.6 7.8 0.066
+  rotation 0 0 1 -1.1
+  name "plastic_bottle_3"
+}
+LitterBag {
+  translation -1.2 12.6 0.062
+  rotation 0 0 1 -1.2
+  name "plastic_bag_3"
+}
+LitterCan {
+  translation 1.8 3.8 0.06
+  rotation 0 0 1 0.95
+  name "aluminum_can_4"
+}
+LitterBox {
+  translation 6.4 9.4 0.072
+  rotation 0 0 1 1.05
+  name "cardboard_box_3"
+}
+LitterBottle {
+  translation 10.8 2.5 0.066
+  rotation 0 0 1 -0.48
+  name "plastic_bottle_4"
+}
+LitterCup {
+  translation 13.5 8.2 0.078
+  rotation 0 0 1 2.4
+  name "coffee_cup_4"
+}
+LitterBag {
+  translation 15.8 13.4 0.062
+  rotation 0 0 1 0.35
+  name "plastic_bag_4"
+}
+LitterCan {
+  translation -13.8 13 0.06
+  rotation 0 0 1 -2.1
+  name "aluminum_can_5"
+}
+Mavic2Pro {
+  translation -18 -12 0.12
+  rotation 0 0 1 0
+  controller "drone_litter_survey"
+  supervisor TRUE
+  bodySlot [
+    Pose {
+      translation 0 0 0.1
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.96 0.36 0.04
+            roughness 0.35
+            metalness 0.15
+          }
+          geometry Box {
+            size 0.56 0.28 0.1
+          }
+        }
+        Pose {
+          translation 0.27 0 -0.01
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.1 0.12
+                roughness 0.25
+                metalness 0.4
+              }
+              geometry Box {
+                size 0.06 0.22 0.07
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.04 0 0.11
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.15 0.17 0.2
+                roughness 0.5
+              }
+              geometry Cylinder {
+                height 0.14
+                radius 0.02
+                subdivision 12
+              }
+            }
+            Pose {
+              translation 0 0 0.09
+              children [
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 1 0.82 0.08
+                    roughness 0.2
+                    emissiveColor 1 0.65 0.05
+                  }
+                  geometry Sphere {
+                    radius 0.055
+                    subdivision 2
+                  }
+                }
+              ]
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.01
+          rotation 0 0 1 0.7854
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.16 0.18 0.2
+                roughness 0.45
+                metalness 0.3
+              }
+              geometry Box {
+                size 1.24 0.06 0.04
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.01
+          rotation 0 0 1 -0.7854
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.16 0.18 0.2
+                roughness 0.45
+                metalness 0.3
+              }
+              geometry Box {
+                size 1.24 0.06 0.04
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.44 0.44 0.02
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.98 0.86 0.06
+                roughness 0.3
+                emissiveColor 0.35 0.28 0
+              }
+              geometry Cylinder {
+                height 0.05
+                radius 0.17
+                subdivision 20
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.44 -0.44 0.02
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.98 0.86 0.06
+                roughness 0.3
+                emissiveColor 0.35 0.28 0
+              }
+              geometry Cylinder {
+                height 0.05
+                radius 0.17
+                subdivision 20
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.44 0.44 0.02
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.92 0.16 0.12
+                roughness 0.3
+                emissiveColor 0.3 0.04 0.02
+              }
+              geometry Cylinder {
+                height 0.05
+                radius 0.17
+                subdivision 20
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.44 -0.44 0.02
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.92 0.16 0.12
+                roughness 0.3
+                emissiveColor 0.3 0.04 0.02
+              }
+              geometry Cylinder {
+                height 0.05
+                radius 0.17
+                subdivision 20
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+  cameraSlot [
+    Camera {
+      fieldOfView 1
+      width 640
+      height 480
+      near 0.1
+      far 80
+      recognition Recognition {
+        maxRange 35
+        frameThickness 2
+      }
+    }
+  ]
+}

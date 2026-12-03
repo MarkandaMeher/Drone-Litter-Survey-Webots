@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Drone Litter Survey — Waste Location Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+  header { padding: 20px 32px; background: linear-gradient(135deg, #0ea5e9, #10b981); color: #082f49; }
+  header h1 { margin: 0; font-size: 24px; }
+  header p { margin: 4px 0 0; opacity: 0.9; font-weight: 500; }
+  .wrap { max-width: 1240px; margin: 24px auto; padding: 0 24px 48px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px 16px; }
+  .card .k { font-size: 12px; text-transform: uppercase; color: #94a3b8; letter-spacing: 0.05em; }
+  .card .v { font-size: 24px; font-weight: 700; margin-top: 6px; color: #f8fafc; }
+  .panel { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; margin-bottom: 22px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .btn { background: #334155; color: #f1f5f9; border: none; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+  .btn.active { background: #0ea5e9; color: #082f49; font-weight: 600; }
+  canvas { width: 100%; height: auto; border-radius: 8px; background: #0b1324; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid #334155; text-align: left; }
+  th { color: #94a3b8; font-weight: 600; }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; color: white; font-size: 12px; font-weight: 600; }
+  a { color: #38bdf8; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Autonomous Drone Litter Survey &amp; Waste Map</h1>
+  <p>Public Beach &amp; Park Aerial Inspection Report &bull; DJI Mavic 2 Pro (Webots)</p>
+</header>
+<div class="wrap">
+  <div class="cards">
+    <div class="card"><div class="k">Total Waste Detected</div><div class="v">20</div></div>
+    <div class="card"><div class="k">Beach Zone</div><div class="v">10</div></div>
+    <div class="card"><div class="k">Park Zone</div><div class="v">10</div></div>
+    <div class="card"><div class="k">Most Common</div><div class="v" style="font-size:18px">Aluminum Can</div></div>
+    <div class='card'><div class='k'>F1 / Loc Error</div><div class='v'>100% / 0.03m</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="toolbar">
+      <strong>Filter Category:</strong>
+      <button class="btn active" onclick="setFilter('all', this)">All (20)</button>
+      <button class="btn" onclick="setFilter('plastic_bottle', this)">Plastic Bottles (4)</button>
+      <button class="btn" onclick="setFilter('aluminum_can', this)">Aluminum Cans (5)</button>
+      <button class="btn" onclick="setFilter('plastic_bag', this)">Plastic Bags (4)</button>
+      <button class="btn" onclick="setFilter('cardboard_box', this)">Cardboard Boxes (3)</button>
+      <button class="btn" onclick="setFilter('coffee_cup', this)">Coffee Cups (4)</button>
+    </div>
+    <canvas id="mapCanvas" width="1100" height="680"></canvas>
+    <p id="hoverInfo" style="margin:8px 0 0; font-size:13px; color:#94a3b8;">Hover over any waste marker to inspect GPS/world coordinates.</p>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin-top:0">Geo-Located Waste Inventory</h3>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Category</th><th>X (East)</th><th>Y (North)</th><th>Zone</th><th>Confidence</th><th>Obs</th><th>First Seen</th><th>Snapshot</th></tr>
+      </thead>
+      <tbody id="wasteTable">
+        <tr data-cls='plastic_bottle' data-zone='beach'><td>#1</td><td><span class='badge' style='background:#1e9ef2'>Plastic Bottle</span></td><td>-14.16 m</td><td>-10.52 m</td><td>Beach</td><td>80%</td><td>358</td><td>11.5 s</td><td><a href="frames/detection_t00115.png" target="_blank">View Frame</a></td></tr><tr data-cls='plastic_bag' data-zone='beach'><td>#2</td><td><span class='badge' style='background:#eb40b8'>Plastic Bag</span></td><td>-6.64 m</td><td>-12.38 m</td><td>Beach</td><td>83%</td><td>77</td><td>19.8 s</td><td><a href="frames/detection_t00198.png" target="_blank">View Frame</a></td></tr><tr data-cls='cardboard_box' data-zone='beach'><td>#3</td><td><span class='badge' style='background:#af6e2a'>Cardboard Box</span></td><td>3.53 m</td><td>-9.79 m</td><td>Beach</td><td>73%</td><td>144</td><td>29.6 s</td><td><a href="frames/detection_t00296.png" target="_blank">View Frame</a></td></tr><tr data-cls='plastic_bottle' data-zone='beach'><td>#4</td><td><span class='badge' style='background:#1e9ef2'>Plastic Bottle</span></td><td>7.91 m</td><td>-12.99 m</td><td>Beach</td><td>76%</td><td>166</td><td>33.5 s</td><td><a href="frames/detection_t00335.png" target="_blank">View Frame</a></td></tr><tr data-cls='plastic_bag' data-zone='beach'><td>#5</td><td><span class='badge' style='background:#eb40b8'>Plastic Bag</span></td><td>15.05 m</td><td>-11.44 m</td><td>Beach</td><td>83%</td><td>155</td><td>40.6 s</td><td><a href="frames/detection_t00405.png" target="_blank">View Frame</a></td></tr><tr data-cls='aluminum_can' data-zone='beach'><td>#6</td><td><span class='badge' style='background:#e12d32'>Aluminum Can</span></td><td>11.48 m</td><td>-7.19 m</td><td>Beach</td><td>77%</td><td>85</td><td>56.4 s</td><td><a href="frames/detection_t00564.png" target="_blank">View Frame</a></td></tr><tr data-cls='aluminum_can' data-zone='beach'><td>#7</td><td><span class='badge' style='background:#e12d32'>Aluminum Can</span></td><td>5.50 m</td><td>-2.60 m</td><td>Beach</td><td>80%</td><td>166</td><td>65.8 s</td><td><a href="frames/detection_t00658.png" target="_blank">View Frame</a></td></tr><tr data-cls='coffee_cup' data-zone='beach'><td>#8</td><td><span class='badge' style='background:#f58219'>Coffee Cup</span></td><td>-2.61 m</td><td>-5.24 m</td><td>Beach</td><td>77%</td><td>167</td><td>73.5 s</td><td><a href="frames/detection_t00734.png" target="_blank">View Frame</a></td></tr><tr data-cls='coffee_cup' data-zone='beach'><td>#9</td><td><span class='badge' style='background:#f58219'>Coffee Cup</span></td><td>-8.44 m</td><td>-2.20 m</td><td>Beach</td><td>80%</td><td>248</td><td>79.0 s</td><td><a href="frames/detection_t00790.png" target="_blank">View Frame</a></td></tr><tr data-cls='aluminum_can' data-zone='beach'><td>#10</td><td><span class='badge' style='background:#e12d32'>Aluminum Can</span></td><td>-11.61 m</td><td>-6.82 m</td><td>Beach</td><td>79%</td><td>167</td><td>82.1 s</td><td><a href="frames/detection_t00821.png" target="_blank">View Frame</a></td></tr><tr data-cls='cardboard_box' data-zone='park'><td>#11</td><td><span class='badge' style='background:#af6e2a'>Cardboard Box</span></td><td>-15.47 m</td><td>3.20 m</td><td>Park</td><td>77%</td><td>286</td><td>98.7 s</td><td><a href="frames/detection_t00987.png" target="_blank">View Frame</a></td></tr><tr data-cls='coffee_cup' data-zone='park'><td>#12</td><td><span class='badge' style='background:#f58219'>Coffee Cup</span></td><td>-10.19 m</td><td>3.00 m</td><td>Park</td><td>76%</td><td>147</td><td>106.2 s</td><td><a href="frames/detection_t01062.png" target="_blank">View Frame</a></td></tr><tr data-cls='aluminum_can' data-zone='park'><td>#13</td><td><span class='badge' style='background:#e12d32'>Aluminum Can</span></td><td>1.77 m</td><td>3.78 m</td><td>Park</td><td>76%</td><td>248</td><td>117.7 s</td><td><a href="frames/detection_t01176.png" target="_blank">View Frame</a></td></tr><tr data-cls='plastic_bottle' data-zone='park'><td>#14</td><td><span class='badge' style='background:#1e9ef2'>Plastic Bottle</span></td><td>10.88 m</td><td>2.50 m</td><td>Park</td><td>78%</td><td>197</td><td>126.1 s</td><td><a href="frames/detection_t01261.png" target="_blank">View Frame</a></td></tr><tr data-cls='coffee_cup' data-zone='park'><td>#15</td><td><span class='badge' style='background:#f58219'>Coffee Cup</span></td><td>13.41 m</td><td>8.19 m</td><td>Park</td><td>77%</td><td>218</td><td>142.7 s</td><td><a href="frames/detection_t01427.png" target="_blank">View Frame</a></td></tr><tr data-cls='cardboard_box' data-zone='park'><td>#16</td><td><span class='badge' style='background:#af6e2a'>Cardboard Box</span></td><td>6.35 m</td><td>9.40 m</td><td>Park</td><td>75%</td><td>435</td><td>154.7 s</td><td><a href="frames/detection_t01546.png" target="_blank">View Frame</a></td></tr><tr data-cls='plastic_bottle' data-zone='park'><td>#17</td><td><span class='badge' style='background:#1e9ef2'>Plastic Bottle</span></td><td>-5.71 m</td><td>7.80 m</td><td>Park</td><td>79%</td><td>167</td><td>166.1 s</td><td><a href="frames/detection_t01660.png" target="_blank">View Frame</a></td></tr><tr data-cls='aluminum_can' data-zone='park'><td>#18</td><td><span class='badge' style='background:#e12d32'>Aluminum Can</span></td><td>-13.72 m</td><td>13.02 m</td><td>Park</td><td>76%</td><td>181</td><td>186.2 s</td><td><a href="frames/detection_t01861.png" target="_blank">View Frame</a></td></tr><tr data-cls='plastic_bag' data-zone='park'><td>#19</td><td><span class='badge' style='background:#eb40b8'>Plastic Bag</span></td><td>-1.06 m</td><td>12.55 m</td><td>Park</td><td>83%</td><td>80</td><td>204.5 s</td><td><a href="frames/detection_t02045.png" target="_blank">View Frame</a></td></tr><tr data-cls='plastic_bag' data-zone='park'><td>#20</td><td><span class='badge' style='background:#eb40b8'>Plastic Bag</span></td><td>15.89 m</td><td>13.39 m</td><td>Park</td><td>83%</td><td>179</td><td>220.9 s</td><td><a href="frames/detection_t02208.png" target="_blank">View Frame</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const POINTS = [{"id": 1, "cls": "plastic_bottle", "label": "Plastic Bottle", "x": -14.16, "y": -10.522, "zone": "beach", "conf": 0.798, "color": "#1e9ef2"}, {"id": 2, "cls": "plastic_bag", "label": "Plastic Bag", "x": -6.643, "y": -12.384, "zone": "beach", "conf": 0.832, "color": "#eb40b8"}, {"id": 3, "cls": "cardboard_box", "label": "Cardboard Box", "x": 3.531, "y": -9.787, "zone": "beach", "conf": 0.733, "color": "#af6e2a"}, {"id": 4, "cls": "plastic_bottle", "label": "Plastic Bottle", "x": 7.909, "y": -12.993, "zone": "beach", "conf": 0.761, "color": "#1e9ef2"}, {"id": 5, "cls": "plastic_bag", "label": "Plastic Bag", "x": 15.047, "y": -11.439, "zone": "beach", "conf": 0.83, "color": "#eb40b8"}, {"id": 6, "cls": "aluminum_can", "label": "Aluminum Can", "x": 11.482, "y": -7.19, "zone": "beach", "conf": 0.772, "color": "#e12d32"}, {"id": 7, "cls": "aluminum_can", "label": "Aluminum Can", "x": 5.5, "y": -2.599, "zone": "beach", "conf": 0.805, "color": "#e12d32"}, {"id": 8, "cls": "coffee_cup", "label": "Coffee Cup", "x": -2.613, "y": -5.244, "zone": "beach", "conf": 0.77, "color": "#f58219"}, {"id": 9, "cls": "coffee_cup", "label": "Coffee Cup", "x": -8.436, "y": -2.203, "zone": "beach", "conf": 0.801, "color": "#f58219"}, {"id": 10, "cls": "aluminum_can", "label": "Aluminum Can", "x": -11.609, "y": -6.825, "zone": "beach", "conf": 0.794, "color": "#e12d32"}, {"id": 11, "cls": "cardboard_box", "label": "Cardboard Box", "x": -15.471, "y": 3.204, "zone": "park", "conf": 0.769, "color": "#af6e2a"}, {"id": 12, "cls": "coffee_cup", "label": "Coffee Cup", "x": -10.193, "y": 2.997, "zone": "park", "conf": 0.76, "color": "#f58219"}, {"id": 13, "cls": "aluminum_can", "label": "Aluminum Can", "x": 1.767, "y": 3.783, "zone": "park", "conf": 0.755, "color": "#e12d32"}, {"id": 14, "cls": "plastic_bottle", "label": "Plastic Bottle", "x": 10.882, "y": 2.502, "zone": "park", "conf": 0.781, "color": "#1e9ef2"}, {"id": 15, "cls": "coffee_cup", "label": "Coffee Cup", "x": 13.409, "y": 8.188, "zone": "park", "conf": 0.772, "color": "#f58219"}, {"id": 16, "cls": "cardboard_box", "label": "Cardboard Box", "x": 6.353, "y": 9.396, "zone": "park", "conf": 0.747, "color": "#af6e2a"}, {"id": 17, "cls": "plastic_bottle", "label": "Plastic Bottle", "x": -5.712, "y": 7.797, "zone": "park", "conf": 0.788, "color": "#1e9ef2"}, {"id": 18, "cls": "aluminum_can", "label": "Aluminum Can", "x": -13.718, "y": 13.018, "zone": "park", "conf": 0.761, "color": "#e12d32"}, {"id": 19, "cls": "plastic_bag", "label": "Plastic Bag", "x": -1.06, "y": 12.555, "zone": "park", "conf": 0.829, "color": "#eb40b8"}, {"id": 20, "cls": "plastic_bag", "label": "Plastic Bag", "x": 15.894, "y": 13.394, "zone": "park", "conf": 0.834, "color": "#eb40b8"}];
+const FLIGHT = [[-17.67, -12.14], [-17.34, -12.16], [-16.65, -12.16], [-15.77, -12.17], [-14.81, -12.16], [-13.83, -12.16], [-12.84, -12.16], [-11.84, -12.15], [-10.83, -12.15], [-9.81, -12.14], [-8.8, -12.13], [-7.8, -12.12], [-6.79, -12.11], [-5.78, -12.1], [-4.78, -12.09], [-3.77, -12.08], [-2.76, -12.07], [-1.76, -12.06], [-0.75, -12.05], [0.26, -12.03], [1.27, -12.02], [2.27, -12.0], [3.28, -11.98], [4.29, -11.97], [5.3, -11.95], [6.3, -11.93], [7.31, -11.9], [8.32, -11.88], [9.32, -11.85], [10.33, -11.82], [11.34, -11.79], [12.34, -11.76], [13.35, -11.72], [14.34, -11.68], [15.17, -11.65], [15.62, -11.62], [15.79, -11.61], [15.87, -11.6], [15.93, -11.54], [16.1, -11.07], [16.29, -10.31], [16.45, -9.39], [16.58, -8.42], [16.66, -7.46], [16.7, -6.69], [16.72, -6.32], [16.72, -6.18], [16.72, -6.12], [16.68, -6.07], [16.23, -5.94], [15.47, -5.81], [14.55, -5.71], [13.58, -5.64], [12.58, -5.59], [11.57, -5.55], [10.57, -5.53], [9.56, -5.5], [8.55, -5.48], [7.55, -5.47], [6.54, -5.45], [5.53, -5.43], [4.53, -5.42], [3.52, -5.41], [2.51, -5.39], [1.5, -5.38], [0.5, -5.37], [-0.51, -5.36], [-1.52, -5.35], [-2.53, -5.34], [-3.53, -5.34], [-4.54, -5.33], [-5.55, -5.33], [-6.55, -5.32], [-7.56, -5.32], [-8.57, -5.32], [-9.58, -5.32], [-10.58, -5.33], [-11.59, -5.33], [-12.6, -5.34], [-13.61, -5.36], [-14.57, -5.37], [-15.33, -5.39], [-15.68, -5.36], [-15.81, -5.34], [-15.86, -5.3], [-15.89, -5.25], [-16.02, -4.81], [-16.2, -4.07], [-16.34, -3.16], [-16.45, -2.19], [-16.53, -1.26], [-16.56, -0.58], [-16.55, -0.29], [-16.53, -0.19], [-16.5, -0.15], [-16.42, -0.12], [-15.93, -0.02], [-15.15, 0.09], [-14.23, 0.16], [-13.24, 0.2], [-12.24, 0.22], [-11.24, 0.23], [-10.23, 0.23], [-9.23, 0.23], [-8.22, 0.22], [-7.21, 0.22], [-6.21, 0.21], [-5.2, 0.21], [-4.19, 0.21], [-3.18, 0.2], [-2.18, 0.2], [-1.17, 0.2], [-0.16, 0.2], [0.85, 0.2], [1.85, 0.2], [2.86, 0.2], [3.87, 0.21], [4.88, 0.21], [5.88, 0.22], [6.89, 0.22], [7.9, 0.23], [8.9, 0.24], [9.91, 0.26], [10.92, 0.27], [11.93, 0.29], [12.93, 0.31], [13.94, 0.34], [14.85, 0.36], [15.49, 0.38], [15.74, 0.4], [15.84, 0.41], [15.89, 0.42], [16.01, 0.68], [16.2, 1.33], [16.38, 2.19], [16.52, 3.15], [16.63, 4.13], [16.69, 5.0], [16.71, 5.56], [16.72, 5.77], [16.72, 5.85], [16.71, 5.9], [16.48, 5.99], [15.83, 6.13], [14.97, 6.25], [14.01, 6.33], [13.02, 6.39], [12.02, 6.43], [11.01, 6.46], [10.01, 6.48], [9.0, 6.5], [7.99, 6.52], [6.98, 6.54], [5.98, 6.55], [4.97, 6.57], [3.96, 6.58], [2.96, 6.6], [1.95, 6.61], [0.94, 6.62], [-0.07, 6.63], [-1.07, 6.64], [-2.08, 6.65], [-3.09, 6.66], [-4.1, 6.67], [-5.1, 6.67], [-6.11, 6.67], [-7.12, 6.68], [-8.13, 6.68], [-9.13, 6.68], [-10.14, 6.67], [-11.15, 6.67], [-12.15, 6.66], [-13.16, 6.65], [-14.16, 6.63], [-15.03, 6.62], [-15.57, 6.62], [-15.77, 6.65], [-15.85, 6.68], [-15.87, 6.72], [-15.95, 6.94], [-16.12, 7.57], [-16.28, 8.43], [-16.41, 9.38], [-16.5, 10.35], [-16.55, 11.17], [-16.56, 11.62], [-16.54, 11.78], [-16.51, 11.84], [-16.48, 11.86], [-16.2, 11.93], [-15.52, 12.04], [-14.65, 12.13], [-13.68, 12.18], [-12.69, 12.21], [-11.68, 12.22], [-10.68, 12.23], [-9.67, 12.23], [-8.66, 12.22], [-7.66, 12.22], [-6.65, 12.22], [-5.64, 12.21], [-4.64, 12.21], [-3.63, 12.2], [-2.62, 12.2], [-1.61, 12.2], [-0.61, 12.2], [0.4, 12.2], [1.41, 12.2], [2.42, 12.2], [3.42, 12.21], [4.43, 12.21], [5.44, 12.21], [6.45, 12.22], [7.45, 12.23], [8.46, 12.24], [9.47, 12.25], [10.47, 12.27], [11.48, 12.28], [12.49, 12.3], [13.5, 12.32], [14.47, 12.35], [15.27, 12.37], [15.66, 12.36], [15.8, 12.33], [15.86, 12.3], [15.87, 12.26], [15.86, 12.23], [15.83, 12.2], [15.79, 12.16], [15.48, 11.84], [14.92, 11.33], [14.2, 10.75], [13.42, 10.16], [12.61, 9.58], [11.79, 9.0], [10.96, 8.43], [10.13, 7.86], [9.3, 7.29], [8.47, 6.72], [7.64, 6.15], [6.81, 5.58], [5.98, 5.01], [5.14, 4.44], [4.31, 3.87], [3.48, 3.3], [2.65, 2.73], [1.82, 2.16], [0.99, 1.59], [0.16, 1.02], [-0.66, 0.44], [-1.49, -0.13], [-2.32, -0.7], [-3.15, -1.28], [-3.97, -1.85], [-4.8, -2.43], [-5.63, -3.0], [-6.45, -3.58], [-7.28, -4.16], [-8.1, -4.74], [-8.92, -5.32], [-9.75, -5.9], [-10.57, -6.49], [-11.39, -7.07], [-12.21, -7.65], [-13.03, -8.24], [-13.84, -8.83], [-14.66, -9.42], [-15.47, -10.02], [-16.27, -10.61], [-16.95, -11.11], [-17.41, -11.45], [-17.68, -11.65], [-17.85, -11.77], [-17.96, -11.85], [-18.04, -11.91], [-18.09, -11.94], [-18.13, -11.97]];
+let activeFilter = 'all';
+
+const canvas = document.getElementById('mapCanvas');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+
+function worldToPx(x, y) {
+  const px = ((x + 25) / 50) * W;
+  const py = ((18 - y) / 37.5) * H;
+  return [px, py];
+}
+
+function drawMap() {
+  ctx.clearRect(0, 0, W, H);
+  // Park Grass
+  let [x0, y0] = worldToPx(-25, 18), [x1, y1] = worldToPx(25, 0.8);
+  ctx.fillStyle = '#68a357'; ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+  // Boardwalk
+  [x0, y0] = worldToPx(-25, 0.8); [x1, y1] = worldToPx(25, -0.8);
+  ctx.fillStyle = '#9c7853'; ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+  // Beach Sand
+  [x0, y0] = worldToPx(-25, -0.8); [x1, y1] = worldToPx(25, -15);
+  ctx.fillStyle = '#e5cf99'; ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+  // Ocean
+  [x0, y0] = worldToPx(-25, -15); [x1, y1] = worldToPx(25, -19.5);
+  ctx.fillStyle = '#2c82b5'; ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+
+  // Boardwalk curbs
+  ctx.fillStyle = '#5c3d22';
+  [x0, y0] = worldToPx(-25, 0.85); [x1, y1] = worldToPx(25, 0.78); ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+  [x0, y0] = worldToPx(-25, -0.78); [x1, y1] = worldToPx(25, -0.85); ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+
+  // Trees & Umbrellas
+  [[-20.5, -4], [-4.5, -3.5], [12.5, -3.8], [21, -5]].forEach(([tx, ty]) => {
+    const [px, py] = worldToPx(tx, ty);
+    ctx.fillStyle = 'rgba(63, 143, 59, 0.55)'; ctx.beginPath(); ctx.arc(px, py, 18, 0, Math.PI * 2); ctx.fill();
+  });
+  [[-19, 8], [-7.5, 11.5], [4.5, 12], [19.5, 7.5]].forEach(([tx, ty]) => {
+    const [px, py] = worldToPx(tx, ty);
+    ctx.fillStyle = 'rgba(42, 95, 36, 0.55)'; ctx.beginPath(); ctx.arc(px, py, 20, 0, Math.PI * 2); ctx.fill();
+  });
+  [[-7, -9.9, '#e63d3d'], [10, -9.3, '#248ad9']].forEach(([ux, uy, uc]) => {
+    const [px, py] = worldToPx(ux, uy);
+    ctx.fillStyle = uc; ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.arc(px, py, 15, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1.0;
+  });
+
+  // Helipad & Drone Home Icon
+  [x0, y0] = worldToPx(-18.9, -11.1); [x1, y1] = worldToPx(-17.1, -12.9);
+  ctx.fillStyle = '#2f3337'; ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+  ctx.strokeStyle = '#f5c71a'; ctx.lineWidth = 2; ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+  const [dxh, dyh] = worldToPx(-18, -12);
+  ctx.fillStyle = '#ff5e14'; ctx.beginPath(); ctx.arc(dxh, dyh, 7, 0, Math.PI * 2); ctx.fill();
+
+  // Grid
+  ctx.strokeStyle = 'rgba(0,0,0,0.12)';
+  ctx.lineWidth = 1;
+  for (let x = -20; x <= 20; x += 5) {
+    const [gx, gy0] = worldToPx(x, 18); const [, gy1] = worldToPx(x, -19.5);
+    ctx.beginPath(); ctx.moveTo(gx, gy0); ctx.lineTo(gx, gy1); ctx.stroke();
+  }
+  for (let y = -15; y <= 15; y += 5) {
+    const [gx0, gy] = worldToPx(-25, y); const [gx1] = worldToPx(25, y);
+    ctx.beginPath(); ctx.moveTo(gx0, gy); ctx.lineTo(gx1, gy); ctx.stroke();
+  }
+
+  // Flight Path
+  if (FLIGHT.length > 1) {
+    ctx.strokeStyle = 'rgba(29, 53, 87, 0.7)';
+    ctx.setLineDash([6, 5]);
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    FLIGHT.forEach((pt, idx) => {
+      const [px, py] = worldToPx(pt[0], pt[1]);
+      if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Waste Pins
+  POINTS.forEach(p => {
+    if (activeFilter !== 'all' && p.cls !== activeFilter) return;
+    const [px, py] = worldToPx(p.x, p.y);
+    ctx.fillStyle = p.color;
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(px, py, 9, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.fillText('#' + p.id, px + 11, py + 4);
+  });
+}
+
+function setFilter(cls, btn) {
+  activeFilter = cls;
+  document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#wasteTable tr').forEach(tr => {
+    tr.style.display = (cls === 'all' || tr.dataset.cls === cls) ? '' : 'none';
+  });
+  drawMap();
+}
+
+canvas.addEventListener('mousemove', e => {
+  const rect = canvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (W / rect.width);
+  const my = (e.clientY - rect.top) * (H / rect.height);
+  let hit = null;
+  POINTS.forEach(p => {
+    if (activeFilter !== 'all' && p.cls !== activeFilter) return;
+    const [px, py] = worldToPx(p.x, p.y);
+    if (Math.hypot(mx - px, my - py) < 14) hit = p;
+  });
+  const info = document.getElementById('hoverInfo');
+  info.textContent = hit
+    ? `Waste #${hit.id} — ${hit.label} | Position: (${hit.x} m, ${hit.y} m) | Zone: ${hit.zone} | Confidence: ${(hit.conf*100).toFixed(0)}%`
+    : 'Hover over any waste marker to inspect GPS/world coordinates.';
+});
+
+drawMap();
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+#VRML_SIM R2025a utf8
+# license: Apache License 2.0
+# description: Enlarged disposable takeaway coffee cup litter object with camera recognition support.
+
+PROTO LitterCup [
+  field SFVec3f    translation       0 0 0.078
+  field SFRotation rotation          0 0 1 0
+  field SFString   name              "coffee_cup"
+  field SFColor    cupColor          0.95 0.46 0.06
+  field SFColor    lidColor          0.96 0.96 0.96
+  field MFColor    recognitionColors [ 0.95 0.46 0.06 ]
+]
+{
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    model "coffee_cup"
+    recognitionColors IS recognitionColors
+    children [
+      Pose {
+        rotation 0 1 0 1.45
+        children [
+          # Cup body
+          Shape {
+            appearance PBRAppearance {
+              baseColor IS cupColor
+              roughness 0.65
+              metalness 0.0
+            }
+            geometry Cylinder {
+              height 0.21
+              radius 0.075
+              subdivision 18
+            }
+          }
+          # White plastic lid
+          Pose {
+            translation 0 0 0.112
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor IS lidColor
+                  roughness 0.35
+                  metalness 0.0
+                }
+                geometry Cylinder {
+                  height 0.024
+                  radius 0.080
+                  subdivision 18
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+    boundingObject Box {
+      size 0.25 0.16 0.16
+    }
+  }
+}

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.vscode/
+output/_demo_frames/
+output/video_stream/
+output/webots_3d_raw.mp4
+*.log
