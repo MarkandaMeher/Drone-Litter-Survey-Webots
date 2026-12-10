@@ -95,7 +95,7 @@ def build_submission_pdf(data: dict) -> str:
     story.append(Paragraph("1. Team Details", h2))
     meta_tbl = styled_table([
         ["Field", "Details"],
-        ["Question No.", "[Insert Assigned Question No.]"],
+        ["Question No.", "11"],
         ["Project Title", "Simulate a drone surveying a public park or beach. Use object detection to identify litter in camera images and create a map of detected waste locations."],
         ["Environment / Platform", "Webots R2025a Simulator, Python 3.14, Windows 11"],
     ], col_widths=[4.4 * cm, 12.8 * cm])
@@ -205,9 +205,11 @@ def build_submission_pdf(data: dict) -> str:
     contrib_tbl = styled_table([
         ["Member (Roll No.)", "Contribution"],
         ["Markanda Meher (206126020)",
-         "Designed the Webots beach and park world, custom litter models, drone visibility frame, and project documentation."],
-        ["Nikhil (206126021)",
          "Implemented the drone flight controller, camera litter detection script, and waste location mapping outputs."],
+        ["Nikhil (206126021)",
+         "Designed the Webots beach and park world, custom litter models, drone visibility frame, and project documentation."],
+        ["Vivek Kumar (306426001)",
+         "Helped in initial project planning, and understanding the softwares used."],
     ], col_widths=[5.0 * cm, 12.2 * cm])
     story.append(contrib_tbl)
 

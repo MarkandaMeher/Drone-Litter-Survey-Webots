@@ -4,7 +4,7 @@
 
 | Field | Details |
 | :--- | :--- |
-| **Question No.** | `[Insert Assigned Question No.]` |
+| **Question No.** | `11` |
 | **Project Title** | Simulate a drone surveying a public park or beach. Use object detection to identify litter in camera images and create a map of detected waste locations. |
 | **Environment / Platform** | Webots R2025a Simulator, Python 3.14, Windows 11 |
 
@@ -74,5 +74,6 @@ Public parks and beaches often have scattered waste such as plastic bottles, dri
 
 ## 8. Contribution of Team Members
 
-- **Markanda Meher (`206126020`)**: Designed the Webots beach and park world, custom litter models, drone visibility frame, and project documentation.
-- **Nikhil (`206126021`)**: Implemented the drone flight controller, camera litter detection script, and waste location mapping outputs.
+- **Markanda Meher (`206126020`)**: Implemented the drone flight controller, camera litter detection script, and waste location mapping outputs.
+- **Nikhil (`206126021`)**: Designed the Webots beach and park world, custom litter models, drone visibility frame, and project documentation.
+- **Vivek Kumar (`306426001`)**: Helped in initial project planning, and understanding the softwares used.
