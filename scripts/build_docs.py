@@ -35,16 +35,28 @@ def load_summary() -> dict:
 
 
 def styled_table(data, col_widths=None, header_bg="#0f172a"):
-    t = Table(data, colWidths=col_widths, repeatRows=1)
+    styles = getSampleStyleSheet()
+    hdr_style = ParagraphStyle(
+        "TblHdr", parent=styles["Normal"], fontName="Helvetica-Bold",
+        fontSize=9.2, leading=11.5, textColor=colors.white,
+    )
+    cell_style = ParagraphStyle(
+        "TblCell", parent=styles["Normal"], fontName="Helvetica",
+        fontSize=8.8, leading=11.8, textColor=colors.HexColor("#1e293b"),
+    )
+    wrapped = []
+    for r_idx, row in enumerate(data):
+        st = hdr_style if r_idx == 0 else cell_style
+        wrapped.append([
+            Paragraph(str(cell).replace("&", "&amp;").replace("\n", "<br/>"), st)
+            if not isinstance(cell, Paragraph) else cell
+            for cell in row
+        ])
+    t = Table(wrapped, colWidths=col_widths, repeatRows=1)
     t.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor(header_bg)),
-        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
-        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
-        ("FONTSIZE", (0, 0), (-1, 0), 9.5),
-        ("FONTNAME", (0, 1), (-1, -1), "Helvetica"),
-        ("FONTSIZE", (0, 1), (-1, -1), 9),
         ("ALIGN", (0, 0), (-1, -1), "LEFT"),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f1f5f9")]),
         ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#cbd5e1")),
         ("TOPPADDING", (0, 0), (-1, -1), 5),
