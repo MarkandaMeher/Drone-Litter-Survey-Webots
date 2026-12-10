@@ -76,85 +76,81 @@ def build_submission_pdf(data: dict) -> str:
     by_zone = summary.get("by_zone", {})
 
     story = []
-    story.append(Paragraph("Autonomous Drone Litter Survey &amp; Waste Location Mapping", h1))
-    story.append(Paragraph("Webots Robotics Simulation &amp; Computer Vision Project Submission Report", sub))
+    story.append(Paragraph("Drone Litter Survey and Waste Mapping", h1))
+    story.append(Paragraph("Project Submission Report (Webots Simulation)", sub))
 
-    # 1. Team Details & Question Info
-    story.append(Paragraph("1. Team Details &amp; Project Identification", h2))
+    # 1. Team Details & Project Info
+    story.append(Paragraph("1. Team Details", h2))
     meta_tbl = styled_table([
         ["Field", "Details"],
         ["Question No.", "[Insert Assigned Question No.]"],
         ["Project Title", "Simulate a drone surveying a public park or beach. Use object detection to identify litter in camera images and create a map of detected waste locations."],
-        ["Simulator / Platform", "Cyberbotics Webots R2025a (Windows 11, Python 3.14)"],
-    ], col_widths=[4.2 * cm, 13.0 * cm])
+        ["Environment / Platform", "Webots R2025a Simulator, Python 3.14, Windows 11"],
+    ], col_widths=[4.4 * cm, 12.8 * cm])
     story.append(meta_tbl)
     story.append(Spacer(1, 8))
 
     team_tbl = styled_table([
-        ["Role", "Student Name", "Roll Number", "Primary Contribution"],
-        ["Member 1", "Markanda Meher", "206126020", "Webots 3D World & Custom Litter PROTO Modeling, Drone Visibility Shell, Project Integration & GitHub"],
-        ["Member 2", "Nikhil", "206126021", "Autonomous Flight PID Controller, Boustrophedon Path Planning & Gimbal Stabilization"],
-        ["Member 3", "Vivek Kumar", "306426001", "CV Litter Object Detection Pipeline, 3D Geo-Localization, Spatial Clustering & Waste Mapping/Reports"],
-    ], col_widths=[2.1 * cm, 3.6 * cm, 2.8 * cm, 8.7 * cm], header_bg="#0369a1")
+        ["Member", "Name", "Roll No."],
+        ["Member 1", "Markanda Meher", "206126020"],
+        ["Member 2", "Nikhil", "206126021"],
+        ["Member 3", "Vivek Kumar", "306426001"],
+    ], col_widths=[4.0 * cm, 7.2 * cm, 6.0 * cm], header_bg="#0369a1")
     story.append(team_tbl)
 
     # 2. Problem Statement
     story.append(Paragraph("2. Problem Statement", h2))
     story.append(Paragraph(
-        "Public beaches and coastal parks accumulate scattered litter such as plastic bottles, aluminum cans, "
-        "plastic bags, cardboard cartons, and disposable coffee cups. Manual ground surveys are slow and "
-        "labor-intensive across wide sandy and grassy terrains. The objective of this project is to simulate "
-        "an autonomous quadcopter drone in Webots that systematically surveys a coastal park and beach environment, "
-        "identifies litter items from onboard camera imagery using computer vision object detection, converts 2D "
-        "image detections into 3D world coordinates, deduplicates multi-frame sightings, and generates an actionable "
-        "geo-located waste map and inspection report for cleanup crews.",
+        "Public parks and beaches often have scattered waste such as plastic bottles, drink cans, "
+        "plastic bags, cardboard boxes, and coffee cups. Checking large outdoor areas manually takes time. "
+        "This project simulates a drone in Webots that flies over a park and beach, uses camera-based "
+        "object detection to spot litter on the ground, estimates each item's position, and saves a map "
+        "of all detected waste locations.",
         body,
     ))
 
-    # 3. Tools & Environment
-    story.append(Paragraph("3. Tools Used &amp; Environment / Platform", h2))
+    # 3. Tools Used & Environment
+    story.append(Paragraph("3. Tools Used &amp; Environment", h2))
     tools_tbl = styled_table([
-        ["Component", "Technology / Version", "Purpose"],
-        ["3D Physics Simulator", "Cyberbotics Webots R2025a", "Rigid-body aerodynamics, ODE physics, PBR HDR rendering, sensor simulation"],
-        ["Drone Platform", "DJI Mavic 2 Pro PROTO", "Quadcopter airframe with 4 propellers, GPS, IMU, Gyro, 3-axis camera gimbal"],
-        ["Programming Language", "Python 3.14 (64-bit)", "Flight control, computer vision, 3D geometry, data export"],
-        ["Vision & Math Libraries", "NumPy, SciPy, Pillow, OpenCV/YOLOv8 (opt.)", "HSV segmentation, morphology, connected components, NMS, frame annotation"],
-        ["Visualization & Video", "Matplotlib, HTML5 Canvas, FFmpeg", "Geo-located waste map, Gaussian KDE heatmap, interactive dashboard, demo video"],
-        ["Operating System & VCS", "Windows 11, Git / GitHub", "Execution environment, version control, and repository hosting"],
-    ], col_widths=[4.2 * cm, 5.2 * cm, 7.8 * cm])
+        ["Item", "Tool / Library", "Use in Project"],
+        ["Simulator", "Webots R2025a", "3D park/beach world, physics, and drone sensors"],
+        ["Drone Model", "DJI Mavic 2 Pro (Mavic2Pro PROTO)", "Quadcopter with GPS, IMU, gyro, and camera"],
+        ["Programming Language", "Python 3.14", "Drone flight controller and image processing scripts"],
+        ["Python Libraries", "NumPy, SciPy, Pillow, Matplotlib", "Image masks, clustering, and saving the waste map"],
+        ["Optional Backends", "OpenCV / YOLOv8 (supported)", "Alternative object detection backends if installed"],
+        ["Platform", "Windows 11, Git / GitHub", "Running the simulation and storing project files"],
+    ], col_widths=[4.2 * cm, 5.8 * cm, 7.2 * cm])
     story.append(tools_tbl)
 
-    # 4. System Design & Methodology
-    story.append(Paragraph("4. System Design &amp; Methodology", h2))
+    # 4. Project Design
+    story.append(Paragraph("4. Design", h2))
     story.append(Paragraph(
-        "<b>a) 3D Environment Design (worlds/beach_park_survey.wbt):</b> A 60 m x 40 m coastal zone divided into "
-        "Ocean Water, Sandy Beach (SandyGround), Wooden Boardwalk with curbs, and Public Park (Grass). Non-litter "
-        "objects (palm/oak/pine trees, park benches, public waste bins, lamp posts, beach towels, and umbrellas) "
-        "test detector robustness against false positives. An enlarged safety-orange high-visibility canopy and rotor "
-        "pods (~1.30 m span) are mounted via Mavic2Pro.bodySlot above the camera plane.<br/>"
-        "<b>b) Coverage Path Planning &amp; Flight Control (drone_litter_survey.py):</b> The drone takes off to 7.5 m "
-        "altitude (clearing 5.0 m trees) and executes a 5-pass Boustrophedon (lawnmower) grid spaced 6.0 m apart. "
-        "With a 640x480 camera (FOV = 1.0 rad), ground swath is 8.20 m (~27% overlap). A turn-then-fly outer loop "
-        "prevents yaw/roll cross-coupling during 90-degree turns, feeding an inner-loop PD attitude + cubic altitude controller.<br/>"
-        "<b>c) Object Detection (detector.py):</b> Supports hybrid (CV + Recognition GT evaluation), pure CV, YOLO, and "
-        "Webots Recognition modes. Raw BGRA frames are converted to HSV, segmented across 5 litter color bands, cleaned "
-        "morphologically, filtered by altitude-scaled pixel area and 12 px border-clipping exclusion, and refined with NMS.<br/>"
-        "<b>d) 3D Geo-Localization &amp; Mapping (mapper.py):</b> Pinhole camera rays through each detection centroid are "
-        "transformed by live gimbal pitch and IMU roll/pitch/yaw onto z = 0.04 m. Detections within 1.25 m across frames "
-        "are clustered into single waste pins and exported as waste_map.png, waste_report.html, detections.csv, and detections.json.",
+        "<b>1) Simulation World (worlds/beach_park_survey.wbt):</b> A 60 m x 40 m area with ocean water, "
+        "sandy beach, a wooden boardwalk, and park grass. It contains trees, benches, waste bins, lamp posts, "
+        "beach towels, umbrellas, and 20 litter items created using 5 PROTO files in protos/ "
+        "(LitterBottle, LitterCan, LitterBag, LitterBox, LitterCup). The Mavic 2 Pro drone starts on a "
+        "helipad at (-18, -12) with an orange/yellow top frame so it is easy to see.<br/>"
+        "<b>2) Drone Flight Controller (drone_litter_survey.py):</b> The drone takes off to 7.5 m height, "
+        "tilts its camera downward, follows 11 waypoints in a simple back-and-forth (lawnmower) pattern over "
+        "the beach and park, and returns to land on the helipad.<br/>"
+        "<b>3) Object Detection (detector.py):</b> Reads 640x480 camera frames and detects the 5 litter types "
+        "using HSV color ranges, pixel area limits, and basic border filtering so large objects like towels, "
+        "benches, and the ocean are ignored. Webots Recognition can also be used to check accuracy.<br/>"
+        "<b>4) Waste Location Mapping (mapper.py):</b> Converts each detected object's pixel center to a "
+        "ground (X, Y) coordinate using the drone's GPS, orientation, and camera tilt. Nearby detections across "
+        "frames are grouped into one point so items are not counted twice, and the final map and tables are saved.",
         body,
     ))
 
-    # 5. Live Simulation Results
-    story.append(Paragraph("5. Experimental Results (Webots R2025a Simulation)", h2))
+    # 5. Simulation Output
+    story.append(Paragraph("5. Simulation Output", h2))
     res_tbl = styled_table([
-        ["Metric", "Observed Result"],
-        ["Total Confirmed Waste Items", f"{summary.get('total_detected_waste', 'N/A')} (Beach: {by_zone.get('beach', 0)}, Park: {by_zone.get('park', 0)})"],
-        ["Category Breakdown", f"Bottles: {by_class.get('plastic_bottle',0)}, Cans: {by_class.get('aluminum_can',0)}, Bags: {by_class.get('plastic_bag',0)}, Boxes: {by_class.get('cardboard_box',0)}, Cups: {by_class.get('coffee_cup',0)}"],
-        ["Survey Flight Duration / Altitude", f"{summary.get('duration_s', 'N/A')} s at {summary.get('altitude_m', 7.5)} m AGL"],
-        ["Precision / Recall / F1 Score", f"{ev.get('precision', 0)*100:.1f}% / {ev.get('recall', 0)*100:.1f}% / {ev.get('f1', 0)*100:.1f}% (Class Accuracy: {ev.get('class_accuracy', 0)*100:.1f}%)"],
-        ["Mean 3D Geo-Localization Error", f"{ev.get('mean_loc_error_m', 0):.3f} m"],
-    ], col_widths=[6.0 * cm, 11.2 * cm])
+        ["Item", "Result from Webots Run"],
+        ["Detected Waste Items", f"{summary.get('total_detected_waste', 'N/A')} (Beach: {by_zone.get('beach', 0)}, Park: {by_zone.get('park', 0)})"],
+        ["Count by Type", f"Bottles: {by_class.get('plastic_bottle',0)}, Cans: {by_class.get('aluminum_can',0)}, Bags: {by_class.get('plastic_bag',0)}, Boxes: {by_class.get('cardboard_box',0)}, Cups: {by_class.get('coffee_cup',0)}"],
+        ["Flight Time & Height", f"{summary.get('duration_s', 'N/A')} s at {summary.get('altitude_m', 7.5)} m height"],
+        ["Match with World Objects", f"Precision: {ev.get('precision', 0)*100:.1f}%, Recall: {ev.get('recall', 0)*100:.1f}%, Mean Position Error: {ev.get('mean_loc_error_m', 0):.3f} m"],
+    ], col_widths=[5.5 * cm, 11.7 * cm])
     story.append(res_tbl)
     story.append(Spacer(1, 8))
 
@@ -165,54 +161,42 @@ def build_submission_pdf(data: dict) -> str:
 
     # 6. Execution Procedures
     story.append(PageBreak())
-    story.append(Paragraph("6. Procedures to Execute the Project", h2))
+    story.append(Paragraph("6. Procedures to Run the Project", h2))
     proc_tbl = styled_table([
-        ["Step", "Procedure"],
-        ["1", "Install Cyberbotics Webots R2025a and Python 3.10+ (configure Python path in Webots Preferences -> General)."],
-        ["2", "Install Python packages: pip install -r requirements.txt (numpy, scipy, pillow, matplotlib)."],
-        ["3", "Open worlds/beach_park_survey.wbt in Webots (internet required on first launch to cache official EXTERNPROTOs)."],
-        ["4", "Click Play in Webots. The drone autonomously takes off, flies the 11-waypoint grid, and lands on the helipad."],
-        ["5", "Inspect generated outputs in output/: waste_map.png, waste_report.html, detections.csv, detections.json, frames/."],
-        ["6", "(Optional) Run offline validation without GUI: python scripts/verify_pipeline.py."],
+        ["Step", "Action"],
+        ["1", "Install Webots R2025a and Python 3, then run: pip install -r requirements.txt."],
+        ["2", "Set your Python executable path in Webots under Tools -> Preferences -> General."],
+        ["3", "Open worlds/beach_park_survey.wbt in Webots and click the Play button."],
+        ["4", "Wait for the drone to finish the 11-waypoint flight and land on the helipad (or press 'E' to land early)."],
+        ["5", "Open the output/ folder to view waste_map.png, waste_report.html, detections.csv, detections.json, demo_video.mp4, and frames/."],
     ], col_widths=[1.4 * cm, 15.8 * cm])
     story.append(proc_tbl)
     story.append(Spacer(1, 10))
 
     # 7. Files Overview
-    story.append(Paragraph("7. Project Files Inventory", h2))
+    story.append(Paragraph("7. Project Files", h2))
     files_tbl = styled_table([
-        ["File Path", "Description"],
-        ["worlds/beach_park_survey.wbt", "Webots R2025a beach & park environment, props, 20 litter objects, Mavic 2 Pro"],
-        ["protos/Litter{Bottle,Can,Bag,Box,Cup}.proto", "Custom enlarged 3D litter PROTOs with PBRAppearance & recognitionColors"],
-        ["controllers/drone_litter_survey/drone_litter_survey.py", "Autonomous flight PID controller, state machine, gimbal stabilizer"],
-        ["controllers/drone_litter_survey/detector.py", "Multi-class CV (HSV + morphology + NMS) & YOLOv8/Recognition detector"],
-        ["controllers/drone_litter_survey/mapper.py", "3D ray-ground geo-localization, spatial clustering, PNG/HTML/CSV/JSON export"],
-        ["scripts/verify_pipeline.py & build_demo_video.py", "Offline unit/integration verification and <2 min demo video builder"],
-        ["README.md & requirements.txt", "Project documentation and Python dependencies"],
-    ], col_widths=[7.5 * cm, 9.7 * cm])
+        ["File / Folder", "Purpose"],
+        ["worlds/beach_park_survey.wbt", "Webots beach and park world file"],
+        ["protos/Litter{Bottle,Can,Bag,Box,Cup}.proto", "3D models for the 5 waste item types"],
+        ["controllers/drone_litter_survey/drone_litter_survey.py", "Main Webots controller for takeoff, waypoints, and landing"],
+        ["controllers/drone_litter_survey/detector.py", "Camera image litter detector"],
+        ["controllers/drone_litter_survey/mapper.py", "Ground coordinate mapping, grouping, and file export"],
+        ["scripts/verify_pipeline.py, build_demo_video.py, build_docs.py", "Offline check, demo video script, and PDF generator"],
+        ["README.md & requirements.txt", "Setup instructions and required Python packages"],
+    ], col_widths=[7.8 * cm, 9.4 * cm])
     story.append(files_tbl)
     story.append(Spacer(1, 10))
 
-    # 8. Detailed Contribution of Each Member
-    story.append(Paragraph("8. Detailed Contribution of Each Team Member", h2))
+    # 8. Contribution of Team Members
+    story.append(Paragraph("8. Contribution of Team Members", h2))
     contrib_tbl = styled_table([
-        ["Team Member (Roll No.)", "Responsibilities & Deliverables"],
+        ["Member (Roll No.)", "Contribution"],
         ["Markanda Meher (206126020)",
-         "• Designed the coastal beach, boardwalk, and park layout in beach_park_survey.wbt.\n"
-         "• Authored the 5 custom Litter*.proto 3D models with PBR materials & recognitionColors.\n"
-         "• Built the enlarged high-visibility Mavic2Pro bodySlot survey shell and camera configuration.\n"
-         "• Managed project documentation, final integration testing, and GitHub repository setup."],
+         "Designed the Webots beach and park world, custom litter models, drone visibility frame, and project documentation."],
         ["Nikhil (206126021)",
-         "• Implemented Mavic 2 Pro inner-loop PD attitude and cubic altitude PID stabilization.\n"
-         "• Designed the 5-pass Boustrophedon (lawnmower) coverage path planner and swath spacing.\n"
-         "• Developed turn-then-fly outer-loop guidance and active 3-axis camera gimbal stabilization.\n"
-         "• Tuned flight speed, waypoint tolerances, and autonomous helipad landing sequence."],
-        ["Vivek Kumar (306426001)",
-         "• Built the multi-class HSV + morphological + altitude-scaled CV litter detector and NMS.\n"
-         "• Implemented 3D pinhole ray-to-ground projection using live GPS, IMU, and gimbal angles.\n"
-         "• Developed online spatial clustering, Webots Recognition accuracy benchmarking, and KDE heatmap.\n"
-         "• Created the waste_map.png exporter, interactive waste_report.html dashboard, and offline verifier."],
-    ], col_widths=[4.8 * cm, 12.4 * cm])
+         "Implemented the drone flight controller, camera litter detection script, and waste location mapping outputs."],
+    ], col_widths=[5.0 * cm, 12.2 * cm])
     story.append(contrib_tbl)
 
     doc.build(story)
